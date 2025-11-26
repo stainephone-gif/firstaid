@@ -1,0 +1,222 @@
+.rhythm-game {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-md);
+}
+
+.rhythm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.rhythm-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.rhythm-counter {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+.counter-current {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.counter-separator {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.counter-total {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.rhythm-label {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rhythm-bpm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.bpm-value {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.bpm-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.bpm-target {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+}
+
+.rhythm-progress {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.rhythm-progress-bar {
+  height: 100%;
+  background: var(--gradient-success);
+  border-radius: var(--radius-full);
+  transition: width 0.3s ease-out;
+  box-shadow: 0 0 10px rgba(46, 213, 115, 0.5);
+}
+
+.rhythm-feedback {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  transition: all var(--transition-fast);
+}
+
+.rhythm-feedback.perfect {
+  background: rgba(46, 213, 115, 0.2);
+  color: var(--secondary);
+  box-shadow: 0 0 20px rgba(46, 213, 115, 0.3);
+}
+
+.rhythm-feedback.too-slow {
+  background: rgba(255, 193, 7, 0.2);
+  color: #FFC107;
+}
+
+.rhythm-feedback.too-fast {
+  background: rgba(255, 71, 87, 0.2);
+  color: var(--primary);
+}
+
+.rhythm-tap-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: var(--spacing-xl);
+}
+
+.tap-button {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tap-button:active {
+  transform: scale(0.95);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.tap-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse-ring 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.tap-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.tap-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.metronome {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.metronome-beat {
+  width: 16px;
+  height: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.metronome-beat.active {
+  background: var(--secondary);
+  box-shadow: 0 0 10px var(--secondary);
+  transform: scale(1.3);
+}
+
+.rhythm-hint {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  padding: var(--spacing-md);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--accent);
+}
