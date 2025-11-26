@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FirstAid Training</string>
+    <string name="title_activity_main">FirstAid Training</string>
+    <string name="package_name">com.firstaid.training</string>
+    <string name="custom_url_scheme">com.firstaid.training</string>
+</resources>
